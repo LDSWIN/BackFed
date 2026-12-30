@@ -12,6 +12,7 @@ from backfed.clients.sentiment_malicious_client import SentimentMaliciousClient
 from backfed.clients.reddit_malicious_client import RedditMaliciousClient
 from backfed.clients.anticipate_malicious_client import AnticipateClient
 from backfed.clients.cerberus_malicious_client import CerberusMaliciousClient
+from backfed.clients.thrdfed_malicious_client import ThreeDFedClient
 
 __all__ = [
     "BaseClient",
@@ -24,4 +25,5 @@ __all__ = [
     "RedditMaliciousClient",
     "AnticipateClient",
     "CerberusMaliciousClient",
+    "ThreeDFedClient",
 ]

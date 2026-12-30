@@ -150,6 +150,24 @@ model_poison_config:
     anticipate_momentum: 0.9
     num_benign_users: 9
 
+  3dfed:
+    _target_: backfed.clients.ThreeDFedClient
+    normal_loss_weight: 0.3
+    backdoor_loss_weight: 0.3
+    eu_constraint_weight: 0.4
+    weight_scale: 5.0
+    adv_group_size: 5
+    num_neurons: 5
+    noise_mask_alpha: 0.0
+    lagrange_step: 0.1
+    noise_mask_epochs: 30
+    noise_mask_lr: 0.1
+    indicator_scale: 100000.0
+    indicator_threshold: 0.00001
+    indicator_candidates: 10
+    decoy_param_threshold: 10.0
+    max_decoy_ratio: 0.5
+
 ########################################################
 # *Attack optimizer configuration
 atk_optimizer_config:

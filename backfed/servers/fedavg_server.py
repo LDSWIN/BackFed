@@ -58,11 +58,6 @@ class UnweightedFedAvgServer(FedAvgServer):
 
         num_clients = len(client_updates)
 
-        # Report client-global model distances
-        for client_id_val, _, client_update in client_updates:
-            distance = self.compute_client_distance(client_update)
-            log(INFO, f"Client {client_id_val} has weight diff norm {distance:.4f}")
-
         # Cumulative model updates with equal weights
         weights = [1 / num_clients] * num_clients
         updates = [model_update for _, _, model_update in client_updates]
@@ -91,11 +86,6 @@ class WeightedFedAvgServer(FedAvgServer):
         """
         if not client_updates:
             return False
-
-        # Report client-global model distances
-        for client_id_val, _, client_update in client_updates:
-            distance = self.compute_client_distance(client_update)
-            log(INFO, f"Client {client_id_val} has weight diff norm {distance:.4f}")
 
         # Most Pythonic - unpack in one go
         updates, num_samples_list = [], []

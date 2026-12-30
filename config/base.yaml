@@ -267,6 +267,12 @@ aggregator_config:
     warmup_rounds: 100 # Rounds before using VAE (dataset-specific)
     eta: 0.5
 
+  mars:
+    _target_: backfed.servers.MARSServer
+    u: 0.05 # Top fraction of channel Backdoor Energy (BE) values for CBE
+    threshold: 0.03 # Wasserstein distance threshold between cluster centers
+    eta: 0.5
+
 ########################################################
 # *Optimizer configuration
 client_optimizer_config:

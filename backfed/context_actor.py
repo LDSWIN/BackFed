@@ -19,7 +19,45 @@ class ContextActor:
     def __init__(self):
         self.shared_resources = {}  # round_number -> resource_package
         self.ready_events = {}  # round_number -> Event
+        self.attack_states = {}  # attack_key -> persistent cross-round state dict
+        self.round_attack_packages = {}  # round_number -> per-round coordinated attack package
+        self.round_attack_events = {}  # round_number -> asyncio.Event
         log(INFO, "Context actor initialized in parallel mode")
+
+    def get_attack_state(self, key: str):
+        """Retrieve persistent cross-round state for stateful coordinated attacks (e.g., 3DFed)."""
+        return self.attack_states.get(key, None)
+
+    def set_attack_state(self, key: str, state: Dict[str, Any]):
+        """Store persistent cross-round state for stateful coordinated attacks (e.g., 3DFed)."""
+        self.attack_states[key] = state
+
+    def update_round_attack_package(self, client_id: int, package: Dict[str, Any], round_number: int):
+        """Post a per-round coordinated attack package (e.g., per-client updates) and wake waiters."""
+        log(INFO, f"Client[{client_id}] posted coordinated attack package for round {round_number}")
+        self.round_attack_packages[round_number] = package
+
+        if round_number not in self.round_attack_events:
+            self.round_attack_events[round_number] = asyncio.Event()
+        self.round_attack_events[round_number].set()
+
+        # Clean up older rounds to bound memory
+        if len(self.round_attack_packages) > 1:
+            for r in sorted(self.round_attack_packages.keys())[:-1]:
+                self.round_attack_packages.pop(r, None)
+                self.round_attack_events.pop(r, None)
+        return package
+
+    async def wait_for_round_attack_package(self, round_number: int):
+        """Wait for the per-round coordinated attack package posted by the leader malicious client."""
+        if round_number in self.round_attack_packages:
+            return self.round_attack_packages[round_number]
+
+        if round_number not in self.round_attack_events:
+            self.round_attack_events[round_number] = asyncio.Event()
+
+        await self.round_attack_events[round_number].wait()
+        return self.round_attack_packages[round_number]
 
     def update_resource(self, client_id: int, resource_package: Dict[str, Any], round_number: int):
         """

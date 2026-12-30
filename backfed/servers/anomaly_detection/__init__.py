@@ -14,6 +14,7 @@ from .multi_metrics_server import MultiMetricsServer
 from .snowball_server import SnowballServer
 from .feddlad_server import FedDLADServer
 from .ad_krum_server import ADMultiKrumServer
+from .mars_server import MARSServer
 
 __all__ = [
     "AnomalyDetectionServer",
@@ -27,4 +28,5 @@ __all__ = [
     "SnowballServer",
     "FedDLADServer",
     "ADMultiKrumServer",
+    "MARSServer",
 ]

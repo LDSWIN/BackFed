@@ -296,9 +296,9 @@ hydra:
   job:
     chdir: False # Prevent Hydra from changing working directory
   run:
-    dir: ${eval:"'./outputs/${exp_name}_${now:%b.%d_%H.%M.%S}' if '${dir_tag}' == '' else './outputs/${dir_tag}/${exp_name}_${now:%b.%d_%H.%M.%S}'"}
+    dir: ${eval:"'./outputs/${exp_name}_${now:%b.%d_%H.%M.%S}' if '${dir_tag}' == '' else ('./outputs/${dir_tag}/${aggregator}_no_attack' if ${no_attack} else './outputs/${dir_tag}/${aggregator}_${atk_config.model_poison_method}_${atk_config.data_poison_method}')"}
   sweep:
-    dir: ${eval:"'./outputs/${exp_name}_${now:%b.%d_%H.%M.%S}' if '${dir_tag}' == '' else './outputs/${dir_tag}/${exp_name}_${now:%b.%d_%H.%M.%S}'"}
-    subdir: ${hydra.job.num}_${aggregator}_${atk_config.model_poison_method}_${atk_config.data_poison_method}
+    dir: ${eval:"'./outputs/${exp_name}_${now:%b.%d_%H.%M.%S}' if '${dir_tag}' == '' else './outputs/${dir_tag}'"}
+    subdir: ${eval:"'${aggregator}_no_attack' if ${no_attack} else '${aggregator}_${atk_config.model_poison_method}_${atk_config.data_poison_method}'"}
     # dir: ./multirun/${dir_tag}/${now:%Y-%m-%d-%H-%M-%S}/${hydra.job.override_dirname}
     # subdir: ${hydra.job.num}

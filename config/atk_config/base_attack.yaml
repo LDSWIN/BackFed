@@ -122,6 +122,29 @@ data_poison_config:
     atk_eps: 0.3
     atk_lr: 0.01
 
+  waveattack:
+    _target_: backfed.poisons.WaveAttack
+    atk_lr: 0.001
+    outter_epochs: 100
+    threshold_asr: 0.85
+    lambda_1: 0.05
+    lambda_2: 0.15
+    l1_weight: 1.0
+    cross_ratio: 0.05
+    save_atk_model_at_last: False
+
+  siba:
+    _target_: backfed.poisons.SIBA
+    epsilon: 8.0
+    k: 100
+    beta: 10.0
+    step_decay: 0.8
+    epoch_step: 5
+    outter_epochs: 100
+    threshold_asr: 0.85
+    optimize_once: True
+    save_trigger_at_last: False
+
   reddit_poison_lstm:
     _target_: backfed.poisons.RedditPoisonLSTM
 

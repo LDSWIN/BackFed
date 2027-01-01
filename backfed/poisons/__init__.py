@@ -5,6 +5,8 @@ from .a3fl import A3FL
 from .edge_case import EdgeCase
 from .cerberus import Cerberus
 from .iba import IBA
+from .waveattack import WaveAttack
+from .siba import SIBA
 from .text_poison import RedditPoisonLSTM, SentimentPoisonBert
 
 __all__ = [
@@ -18,6 +20,8 @@ __all__ = [
     "A3FL",
     "EdgeCase",
     "IBA",
+    "WaveAttack",
+    "SIBA",
     "RedditPoisonLSTM",
     "SentimentPoisonBert",
     "Cerberus"

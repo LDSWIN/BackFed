@@ -847,6 +847,9 @@ class ThreeDFedClient(MaliciousClient):
         else:
             round_package = self._wait_round_package(server_round)
 
-        client_update = round_package["updates"][self.client_id]
+        client_update = {
+            name: tensor.to(self.device)
+            for name, tensor in round_package["updates"][self.client_id].items()
+        }
         training_metrics = round_package["metrics"]
         return len(self.train_dataset), client_update, training_metrics

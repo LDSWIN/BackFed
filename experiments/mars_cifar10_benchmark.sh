@@ -28,7 +28,7 @@ mkdir -p /mnt/data/ljh/backfed_data
 #     datapath=/mnt/data/ljh/backfed_data \
 #     partitioner=uniform \
 #     atk_config=cifar10_multishot \
-#     atk_config.data_poison_method=badnets,iba,distributed,a3fl \
+#     atk_config.data_poison_method=badnets,iba,distributed,a3fl,waveattack,siba \
 #     atk_config.model_poison_method=base \
 #     atk_config.fraction_adversaries=0.2 \
 #     atk_config.selection_scheme=multi-adversary \
@@ -60,24 +60,24 @@ python main.py -m -cn cifar10 \
     dir_tag=cifar10_resnet18_iid_data_poison
 
 # 1.2 IID + 模型投毒攻击 (Chameleon / Anticipate / Neurotoxin / 3DFed)
-# python main.py -m -cn cifar10 \
-#     aggregator=unweighted_fedavg,mars,flame,deepsight,rflbat,alignins,coordinate_median,geometric_median,foolsgold,norm_clipping,weakdp \
-#     dataset=CIFAR10 \
-#     model=ResNet18 \
-#     datapath=/mnt/data/ljh/backfed_data \
-#     partitioner=uniform \
-#     atk_config=cifar10_multishot \
-#     atk_config.data_poison_method=badnets \
-#     atk_config.model_poison_method=chameleon,anticipate,neurotoxin,3dfed \
-#     atk_config.fraction_adversaries=0.2 \
-#     atk_config.selection_scheme=multi-adversary \
-#     atk_config.num_adversaries_per_round=2 \
-#     num_rounds=200 \
-#     cuda_visible_devices=\"0\" \
-#     num_gpus=0.2 \
-#     num_cpus=1 \
-#     save_logging=csv \
-#     dir_tag=cifar10_resnet18_iid_model_poison
+python main.py -m -cn cifar10 \
+    aggregator=unweighted_fedavg,mars,flame,deepsight,rflbat,alignins,coordinate_median,geometric_median,foolsgold,norm_clipping,weakdp \
+    dataset=CIFAR10 \
+    model=ResNet18 \
+    datapath=/mnt/data/ljh/backfed_data \
+    partitioner=uniform \
+    atk_config=cifar10_multishot \
+    atk_config.data_poison_method=badnets \
+    atk_config.model_poison_method=chameleon,anticipate,neurotoxin,3dfed \
+    atk_config.fraction_adversaries=0.2 \
+    atk_config.selection_scheme=multi-adversary \
+    atk_config.num_adversaries_per_round=2 \
+    num_rounds=200 \
+    cuda_visible_devices=\"0\" \
+    num_gpus=0.2 \
+    num_cpus=1 \
+    save_logging=csv \
+    dir_tag=cifar10_resnet18_iid_model_poison
 
 # ==============================================================================
 # 2. Non-IID 场景 (partitioner=dirichlet, alpha=0.9，对齐 MARS 官方与预训练权重)
